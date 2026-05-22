@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío: Simuladores Interactivos</title>
+    <link rel="stylesheet" href="estilos/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Desafios Tecnico para Programacion Web</h1>
+    </header>
+
+    <main class="container">
+        
+        <section class="card">
+            <h2>Ejercicio 1: Simulador de Transferencia de Calor</h2>
+            <p class="subtitle">Ley de Enfriamiento de Newton</p>
+            <form id="formCalor" onsubmit="event.preventDefault(); calcularEnfriamiento();">
+                <div class="form-group">
+                    <label for="t0">Temperatura Inicial (T₀) °C:</label>
+                    <input type="number" id="t0"  step="any" required>
+                </div>
+                <div class="form-group">
+                    <label for="ts">Temperatura del Entorno (Ts) °C:</label>
+                    <input type="number" id="ts"  step="any" required>
+                </div>
+                <div class="form-group">
+                    <label for="k">Constante de Enfriamiento (k):</label>
+                    <input type="number" id="k"  step="any" required>
+                </div>
+                <div class="form-group">
+                    <label for="tiempo">Tiempo (t) en horas:</label>
+                    <input type="number" id="tiempo"  step="any" min="0" required>
+                </div>
+                <button type="submit">Calcular Temperatura Final</button>
+            </form>
+            <div class="result-box" id="resultadoCalor">
+                Esperando datos...
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Ejercicio 2: Calculador de Combinaciones Complejas</h2>
+            <p class="subtitle">Caso Sorteo (Dos Grupos Independientes)</p>
+            <form id="formCombinaciones" onsubmit="event.preventDefault(); calcularCombinaciones();">
+                
+                <h3>Grupo 1</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="n1">Elementos Total (n1):</label>
+                        <input type="number" id="n1"  min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="r1">Grupo de Selección (r1):</label>
+                        <input type="number" id="r1"  min="0" required>
+                    </div>
+                </div>
+
+                <h3>Grupo 2</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="n2">Elementos Total (n2):</label>
+                        <input type="number" id="n2"  min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="r2">Grupo de Selección (r2):</label>
+                        <input type="number" id="r2"  min="0" required>
+                    </div>
+                </div>
+
+                <button type="submit">Calcular Combinaciones Totales</button>
+            </form>
+            <div class="result-box" id="resultadoCombinaciones">
+                Esperando datos...
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // EJERCICIO 1
+        function calcularEnfriamiento() {
+            const T0 = parseFloat(document.getElementById("t0").value);
+            const Ts = parseFloat(document.getElementById("ts").value);
+            const k = parseFloat(document.getElementById("k").value);
+            const t = parseFloat(document.getElementById("tiempo").value);
+            if (t < 0) {
+                document.getElementById("resultadoCalor").innerHTML = "El tiempo no puede ser negativo.";
+                return;
+            }
+            const exponente = -k * t;
+            const temperaturaFinal = Ts + (T0 - Ts) * Math.exp(exponente);
+            const resultadoRedondeado = Math.round(temperaturaFinal);
+            document.getElementById("resultadoCalor").innerHTML = 
+                `Temperatura Final Calculada: <strong>${resultadoRedondeado} °C</strong>`;
+        }
+        // EJERCICIO 2
+        function calcularFactorial(num) {
+            if (num === 0 || num === 1) return 1;
+            return num * calcularFactorial(num - 1);
+        }
+        function obtenerCombinacion(n, r) {
+            return calcularFactorial(n) / (calcularFactorial(r) * calcularFactorial(n - r));
+        }
+
+        function calcularCombinaciones() {
+            const n1 = parseInt(document.getElementById("n1").value);
+            const r1 = parseInt(document.getElementById("r1").value);
+            const n2 = parseInt(document.getElementById("n2").value);
+            const r2 = parseInt(document.getElementById("r2").value);
+            if (r1 > n1 || r2 > n2) {
+                document.getElementById("resultadoCombinaciones").innerHTML = 
+                    " Error: El valor de 'r' no puede ser mayor que 'n' en ningún grupo.";
+                return;
+            }
+            if (n1 < 0 || r1 < 0 || n2 < 0 || r2 < 0) {
+                document.getElementById("resultadoCombinaciones").innerHTML = 
+                    " Error: No se permiten valores negativos.";
+                return;
+            }
+            const combinacionesGrupo1 = obtenerCombinacion(n1, r1);
+            const combinacionesGrupo2 = obtenerCombinacion(n2, r2);
+            const totalCombinaciones = combinacionesGrupo1 * combinacionesGrupo2;
+            const formateado = totalCombinaciones.toLocaleString('es-ES');
+            document.getElementById("resultadoCombinaciones").innerHTML = 
+                ` Total de Combinaciones Posibles:<br><strong style="font-size: 1.3rem;">${formateado}</strong>`;
+        }
+    </script>
+</body>
+<footer>
+        <p>&copy; 2026 - Desafío: Desarrollo de Simuladores Interactivos</p>
+        <p>Univ Ferdy Encinas Amoraga</p>
+</footer>
+</html>
